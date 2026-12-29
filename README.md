@@ -1,3 +1,5 @@
+<img src="custom_components/timers_schedulers/brand/icon.png" alt="" width="96">
+
 # Timers & Schedulers
 
 Integração para o Home Assistant que avisa você com uma mensagem no fim de um
