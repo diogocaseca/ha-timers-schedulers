@@ -33,7 +33,6 @@ const TEXTS = {
     needTime: "Enter the time.",
     needMessage: "Enter the message.",
     missing: "Integration unavailable. Entity not found: ",
-    entity: "Entity",
     cardTitle: "Title",
     description: "Create, follow and cancel timers and schedules.",
   },
@@ -66,7 +65,6 @@ const TEXTS = {
     needTime: "Informe o horário.",
     needMessage: "Informe a mensagem.",
     missing: "Integração indisponível. Entidade não encontrada: ",
-    entity: "Entidade",
     cardTitle: "Título",
     description: "Crie, acompanhe e cancele timers e agendamentos.",
   },
@@ -132,10 +130,6 @@ class TimersSchedulersCard extends HTMLElement {
       schema: [
         { name: "title", selector: { text: {} } },
         {
-          name: "entity",
-          selector: { entity: { integration: DOMAIN, domain: "sensor" } },
-        },
-        {
           name: "max_items",
           default: DEFAULT_MAX_ITEMS,
           selector: { number: { min: 1, max: 100, mode: "box" } },
@@ -144,7 +138,6 @@ class TimersSchedulersCard extends HTMLElement {
       computeLabel: (field) =>
         ({
           title: texts.cardTitle,
-          entity: texts.entity,
           max_items: texts.maxItems,
         })[field.name],
     };
@@ -166,6 +159,10 @@ class TimersSchedulersCard extends HTMLElement {
     this._hass = hass;
     if (!this._config) return;
     if (!this._built) this._build();
+    if (hass.entities !== this._entities) {
+      this._entities = hass.entities;
+      this._entityId = this._findEntity();
+    }
     const state = hass.states[this._entityId];
     // hass changes on every state change in the house; redraw only for ours.
     if (this._drawn && state === this._state) return;
@@ -174,8 +171,13 @@ class TimersSchedulersCard extends HTMLElement {
     this._drawList();
   }
 
-  get _entityId() {
-    return this._config.entity || DEFAULT_ENTITY;
+  // Found through the registry, so it works even if the sensor is renamed.
+  _findEntity() {
+    const entity = Object.values(this._entities || {}).find(
+      ({ platform, translation_key }) =>
+        platform === DOMAIN && translation_key === "active"
+    );
+    return entity ? entity.entity_id : DEFAULT_ENTITY;
   }
 
   connectedCallback() {
