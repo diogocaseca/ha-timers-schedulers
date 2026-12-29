@@ -1,6 +1,7 @@
 /* Dashboard card of the Timers & Schedulers integration. */
 const DOMAIN = "timers_schedulers";
 const DEFAULT_ENTITY = `sensor.${DOMAIN}_active`;
+const DEFAULT_MAX_ITEMS = 10;
 
 const TEXTS = {
   en: {
@@ -20,6 +21,10 @@ const TEXTS = {
     start: "Start timer",
     save: "Schedule",
     empty: "No timers or schedules.",
+    emptyTimers: "No timers.",
+    emptySchedules: "No schedules.",
+    showing: (shown, total) => `Showing the next ${shown} of ${total}`,
+    maxItems: "Maximum items in the list",
     cancel: "Cancel",
     confirm: "Confirm?",
     left: "left",
@@ -49,6 +54,10 @@ const TEXTS = {
     start: "Iniciar timer",
     save: "Agendar",
     empty: "Nenhum timer ou agendamento.",
+    emptyTimers: "Nenhum timer.",
+    emptySchedules: "Nenhum agendamento.",
+    showing: (shown, total) => `Mostrando os próximos ${shown} de ${total}`,
+    maxItems: "Máximo de itens na lista",
     cancel: "Cancelar",
     confirm: "Confirmar?",
     left: "restantes",
@@ -73,7 +82,11 @@ const STYLE = `
   h2 { margin: 0; font-size: 1.25rem; font-weight: 500; }
   .counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
   .count { display: flex; align-items: center; gap: 6px; padding: 4px 12px;
-    border-radius: 16px; background: var(--secondary-background-color); }
+    min-height: 36px; border-radius: 18px; color: var(--primary-text-color);
+    background: var(--secondary-background-color); }
+  .count[aria-pressed="true"], .count[aria-pressed="true"] ha-icon {
+    color: var(--text-primary-color); }
+  .count[aria-pressed="true"] { background: var(--primary-color); }
   .count b { font-size: 1.1rem; }
   ha-icon { --mdc-icon-size: 20px; color: var(--secondary-text-color); }
   .tabs { display: flex; border: 1px solid var(--divider-color);
@@ -105,7 +118,7 @@ const STYLE = `
   .detail { font-size: 0.85rem; color: var(--secondary-text-color);
     font-variant-numeric: tabular-nums; }
   .cancel { background: none; color: var(--error-color); padding: 0 8px; }
-  .empty { margin: 16px 0 0; color: var(--secondary-text-color); }
+  .empty, .more { margin: 16px 0 0; color: var(--secondary-text-color); }
 `;
 
 class TimersSchedulersCard extends HTMLElement {
@@ -122,13 +135,27 @@ class TimersSchedulersCard extends HTMLElement {
           name: "entity",
           selector: { entity: { integration: DOMAIN, domain: "sensor" } },
         },
+        {
+          name: "max_items",
+          default: DEFAULT_MAX_ITEMS,
+          selector: { number: { min: 1, max: 100, mode: "box" } },
+        },
       ],
       computeLabel: (field) =>
-        field.name === "title" ? texts.cardTitle : texts.entity,
+        ({
+          title: texts.cardTitle,
+          entity: texts.entity,
+          max_items: texts.maxItems,
+        })[field.name],
     };
   }
 
   setConfig(config) {
+    const maxItems = config.max_items ?? DEFAULT_MAX_ITEMS;
+    if (!Number.isInteger(maxItems) || maxItems < 1) {
+      throw new Error("max_items must be a whole number greater than 0");
+    }
+    this._maxItems = maxItems;
     this._config = config;
     this._mode = this._mode || "timer";
     this._built = false;
@@ -161,7 +188,9 @@ class TimersSchedulersCard extends HTMLElement {
   }
 
   getCardSize() {
-    return 6 + (this._state?.attributes.items?.length || 0);
+    return (
+      6 + Math.min(this._state?.attributes.items?.length || 0, this._maxItems)
+    );
   }
 
   getGridOptions() {
@@ -176,8 +205,8 @@ class TimersSchedulersCard extends HTMLElement {
       <ha-card>
         <h2></h2>
         <div class="counts">
-          <span class="count"><ha-icon icon="mdi:timer-outline"></ha-icon><span id="timers"></span></span>
-          <span class="count"><ha-icon icon="mdi:calendar-clock"></ha-icon><span id="schedules"></span></span>
+          <button type="button" class="count" data-kind="timer"><ha-icon icon="mdi:timer-outline"></ha-icon><span id="timers"></span></button>
+          <button type="button" class="count" data-kind="schedule"><ha-icon icon="mdi:calendar-clock"></ha-icon><span id="schedules"></span></button>
         </div>
         <div class="tabs">
           <button type="button" data-mode="timer">${t.timer}</button>
@@ -198,11 +227,20 @@ class TimersSchedulersCard extends HTMLElement {
         </form>
         <p class="empty"></p>
         <ul></ul>
+        <p class="more"></p>
       </ha-card>`;
     this._$ = (selector) => root.querySelector(selector);
     this._$("h2").textContent = this._config.title || t.title;
     for (const tab of root.querySelectorAll(".tabs button")) {
       tab.addEventListener("click", () => this._setMode(tab.dataset.mode));
+    }
+    for (const count of root.querySelectorAll(".count")) {
+      count.addEventListener("click", () => {
+        // A second click on the active filter shows everything again.
+        const { kind } = count.dataset;
+        this._filter = this._filter === kind ? undefined : kind;
+        this._drawList();
+      });
     }
     this._$("form").addEventListener("submit", (event) => {
       event.preventDefault();
@@ -299,16 +337,34 @@ class TimersSchedulersCard extends HTMLElement {
     count("#schedules", items.length - timers, t.schedules);
 
     const missing = !this._state || this._state.state === "unavailable";
-    this._$(".empty").hidden = items.length > 0;
+    for (const button of this.shadowRoot.querySelectorAll(".count")) {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.kind === this._filter)
+      );
+    }
+    const matching = this._filter
+      ? items.filter((item) => item.kind === this._filter)
+      : items;
+    // Already sorted by the integration, so these are the soonest ones.
+    const shown = matching.slice(0, this._maxItems);
+    this._$(".more").hidden = shown.length === matching.length;
+    this._$(".more").textContent = t.showing(shown.length, matching.length);
+
+    this._$(".empty").hidden = shown.length > 0;
     this._$(".empty").textContent = missing
       ? t.missing + this._entityId
-      : t.empty;
+      : this._filter === "timer"
+        ? t.emptyTimers
+        : this._filter === "schedule"
+          ? t.emptySchedules
+          : t.empty;
 
     // Keep existing rows, so a cancel being confirmed is not interrupted.
     const list = this._$("ul");
     const rows = new Map([...list.children].map((row) => [row.dataset.id, row]));
     list.replaceChildren(
-      ...items.map((item) => rows.get(item.id) || this._createRow(item))
+      ...shown.map((item) => rows.get(item.id) || this._createRow(item))
     );
     this._tick();
   }

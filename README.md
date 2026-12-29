@@ -37,10 +37,15 @@ Schedulers**, ou use:
 ```yaml
 type: custom:timers-schedulers-card
 title: Timers e agendamentos # opcional
+max_items: 10 # opcional: máximo de itens na lista (padrão: 10)
 ```
 
 Ele mostra quantos timers e agendamentos existem, lista cada um (mensagem,
 data e hora, tempo restante e destino), e permite criar e cancelar.
+
+Clique na quantidade de timers ou de agendamentos para mostrar só aquele tipo, e
+clique de novo para voltar a ver todos. A lista mostra os próximos a vencer, até
+o limite de `max_items`, que vale para o tipo filtrado.
 
 - **Timer:** horas e/ou minutos.
 - **Agendar:** horário e, se quiser, a data. Sem data, vale a próxima vez que o
