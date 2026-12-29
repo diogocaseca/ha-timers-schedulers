@@ -1,0 +1,190 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Timers & Schedulers",
+        "description": "Escolha quem recebe a mensagem quando um timer termina ou chega a hora agendada.",
+        "data": {
+          "notify_targets": "Celulares",
+          "speakers": "Caixas de som",
+          "tts_entity": "Voz (texto para fala)",
+          "quiet_start": "Início do silêncio",
+          "quiet_end": "Fim do silêncio"
+        },
+        "data_description": {
+          "notify_targets": "Ações ou entidades notify que recebem a mensagem.",
+          "speakers": "Media players que falam a mensagem.",
+          "tts_entity": "Obrigatória quando há caixas de som selecionadas.",
+          "quiet_start": "No horário de silêncio só os celulares recebem a mensagem. Deixe os dois vazios para desativar.",
+          "quiet_end": "Pode ser no dia seguinte, ex.: 22:00 às 07:00."
+        }
+      }
+    },
+    "error": {
+      "no_targets": "Selecione pelo menos um celular ou caixa de som.",
+      "tts_required": "Selecione a voz usada nas caixas de som.",
+      "quiet_range": "Informe o início e o fim do silêncio, com horários diferentes.",
+      "quiet_needs_phone": "Selecione um celular para receber as mensagens no horário de silêncio."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Celulares e caixas de som",
+        "description": "Escolha quem recebe a mensagem quando um timer termina ou chega a hora agendada.",
+        "data": {
+          "notify_targets": "Celulares",
+          "speakers": "Caixas de som",
+          "tts_entity": "Voz (texto para fala)",
+          "quiet_start": "Início do silêncio",
+          "quiet_end": "Fim do silêncio"
+        },
+        "data_description": {
+          "notify_targets": "Ações ou entidades notify que recebem a mensagem.",
+          "speakers": "Media players que falam a mensagem.",
+          "tts_entity": "Obrigatória quando há caixas de som selecionadas.",
+          "quiet_start": "No horário de silêncio só os celulares recebem a mensagem. Deixe os dois vazios para desativar.",
+          "quiet_end": "Pode ser no dia seguinte, ex.: 22:00 às 07:00."
+        }
+      }
+    },
+    "error": {
+      "no_targets": "Selecione pelo menos um celular ou caixa de som.",
+      "tts_required": "Selecione a voz usada nas caixas de som.",
+      "quiet_range": "Informe o início e o fim do silêncio, com horários diferentes.",
+      "quiet_needs_phone": "Selecione um celular para receber as mensagens no horário de silêncio."
+    }
+  },
+  "entity": {
+    "button": {
+      "start_timer": {
+        "name": "Iniciar timer"
+      },
+      "schedule": {
+        "name": "Agendar"
+      },
+      "cancel": {
+        "name": "Cancelar selecionado"
+      }
+    },
+    "date": {
+      "date": {
+        "name": "Data"
+      }
+    },
+    "number": {
+      "hours": {
+        "name": "Horas"
+      },
+      "minutes": {
+        "name": "Minutos"
+      }
+    },
+    "select": {
+      "pending": {
+        "name": "Pendentes"
+      }
+    },
+    "sensor": {
+      "active": {
+        "name": "Ativos"
+      },
+      "next": {
+        "name": "Próximo"
+      }
+    },
+    "switch": {
+      "speakers": {
+        "name": "Transmitir nas caixas de som"
+      }
+    },
+    "text": {
+      "message": {
+        "name": "Mensagem"
+      }
+    }
+  },
+  "exceptions": {
+    "no_phone": {
+      "message": "Nenhum celular configurado para receber esta mensagem."
+    },
+    "date_in_past": {
+      "message": "Essa data e horário já passaram."
+    },
+    "empty_duration": {
+      "message": "Informe as horas e/ou os minutos do timer."
+    },
+    "empty_message": {
+      "message": "Informe a mensagem."
+    },
+    "job_not_found": {
+      "message": "Este timer ou agendamento não existe mais."
+    },
+    "nothing_selected": {
+      "message": "Selecione primeiro o que deseja cancelar."
+    },
+    "not_configured": {
+      "message": "A integração Timers & Schedulers não está configurada."
+    }
+  },
+  "services": {
+    "start_timer": {
+      "name": "Iniciar timer",
+      "description": "Entrega a mensagem depois do tempo informado.",
+      "fields": {
+        "hours": {
+          "name": "Horas",
+          "description": "Horas de espera."
+        },
+        "minutes": {
+          "name": "Minutos",
+          "description": "Minutos de espera."
+        },
+        "message": {
+          "name": "Mensagem",
+          "description": "Mensagem enviada aos celulares e falada nas caixas de som."
+        },
+        "speakers": {
+          "name": "Transmitir nas caixas de som",
+          "description": "Desligue para avisar só os celulares."
+        }
+      }
+    },
+    "schedule": {
+      "name": "Agendar",
+      "description": "Entrega a mensagem na data e horário informados.",
+      "fields": {
+        "time": {
+          "name": "Horário",
+          "description": "Horário do dia."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Qualquer dia futuro. Se vazia, vale a próxima vez que o relógio chegar ao horário: hoje, ou amanhã se já passou."
+        },
+        "message": {
+          "name": "Mensagem",
+          "description": "Mensagem enviada aos celulares e falada nas caixas de som."
+        },
+        "speakers": {
+          "name": "Transmitir nas caixas de som",
+          "description": "Desligue para avisar só os celulares."
+        }
+      }
+    },
+    "cancel": {
+      "name": "Cancelar selecionado",
+      "description": "Cancela um timer ou agendamento pendente.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "Identificador retornado na criação ou pela ação de listar."
+        }
+      }
+    },
+    "list": {
+      "name": "Listar pendentes",
+      "description": "Retorna os timers e agendamentos pendentes."
+    }
+  }
+}

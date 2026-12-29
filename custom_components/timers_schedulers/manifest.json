@@ -1,0 +1,15 @@
+{
+  "domain": "timers_schedulers",
+  "name": "Timers & Schedulers",
+  "after_dependencies": ["frontend", "http", "media_player", "mobile_app", "notify", "tts"],
+  "codeowners": ["@diogocaseca"],
+  "config_flow": true,
+  "dependencies": ["persistent_notification"],
+  "documentation": "https://github.com/diogocaseca/ha-timers-schedulers",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/diogocaseca/ha-timers-schedulers/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

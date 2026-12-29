@@ -1,0 +1,42 @@
+start_timer:
+  fields:
+    hours:
+      default: 0
+      selector:
+        number: {min: 0, max: 8760, mode: box}
+    minutes:
+      default: 0
+      selector:
+        number: {min: 0, max: 525600, mode: box}
+    message:
+      required: true
+      selector:
+        text:
+    speakers:
+      default: true
+      selector:
+        boolean:
+schedule:
+  fields:
+    time:
+      required: true
+      selector:
+        time:
+    date:
+      selector:
+        date:
+    message:
+      required: true
+      selector:
+        text:
+    speakers:
+      default: true
+      selector:
+        boolean:
+cancel:
+  fields:
+    id:
+      required: true
+      selector:
+        text:
+list:

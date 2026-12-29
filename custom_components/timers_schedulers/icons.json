@@ -1,0 +1,27 @@
+{
+  "entity": {
+    "button": {
+      "start_timer": { "default": "mdi:timer-play-outline" },
+      "schedule": { "default": "mdi:calendar-clock" },
+      "cancel": { "default": "mdi:close-circle-outline" }
+    },
+    "date": { "date": { "default": "mdi:calendar" } },
+    "number": {
+      "hours": { "default": "mdi:clock-outline" },
+      "minutes": { "default": "mdi:clock-time-four-outline" }
+    },
+    "select": { "pending": { "default": "mdi:format-list-bulleted" } },
+    "sensor": {
+      "active": { "default": "mdi:timer-sand" },
+      "next": { "default": "mdi:clock-end" }
+    },
+    "switch": { "speakers": { "default": "mdi:speaker" } },
+    "text": { "message": { "default": "mdi:message-text-outline" } }
+  },
+  "services": {
+    "start_timer": { "service": "mdi:timer-play-outline" },
+    "schedule": { "service": "mdi:calendar-clock" },
+    "cancel": { "service": "mdi:close-circle-outline" },
+    "list": { "service": "mdi:format-list-bulleted" }
+  }
+}

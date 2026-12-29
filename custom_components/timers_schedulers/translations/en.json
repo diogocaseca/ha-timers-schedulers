@@ -1,0 +1,190 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Timers & Schedulers",
+        "description": "Choose who receives the message when a timer ends or a scheduled time arrives.",
+        "data": {
+          "notify_targets": "Phones",
+          "speakers": "Speakers",
+          "tts_entity": "Voice (text-to-speech)",
+          "quiet_start": "Quiet hours start",
+          "quiet_end": "Quiet hours end"
+        },
+        "data_description": {
+          "notify_targets": "Notify actions or entities that receive the message.",
+          "speakers": "Media players that speak the message.",
+          "tts_entity": "Required when speakers are selected.",
+          "quiet_start": "During quiet hours only the phones receive the message. Leave both empty to disable.",
+          "quiet_end": "May be on the next day, e.g. 22:00 to 07:00."
+        }
+      }
+    },
+    "error": {
+      "no_targets": "Select at least one phone or speaker.",
+      "tts_required": "Select the voice used by the speakers.",
+      "quiet_range": "Enter both the start and the end of the quiet hours, with different times.",
+      "quiet_needs_phone": "Select a phone to receive the messages during quiet hours."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Phones and speakers",
+        "description": "Choose who receives the message when a timer ends or a scheduled time arrives.",
+        "data": {
+          "notify_targets": "Phones",
+          "speakers": "Speakers",
+          "tts_entity": "Voice (text-to-speech)",
+          "quiet_start": "Quiet hours start",
+          "quiet_end": "Quiet hours end"
+        },
+        "data_description": {
+          "notify_targets": "Notify actions or entities that receive the message.",
+          "speakers": "Media players that speak the message.",
+          "tts_entity": "Required when speakers are selected.",
+          "quiet_start": "During quiet hours only the phones receive the message. Leave both empty to disable.",
+          "quiet_end": "May be on the next day, e.g. 22:00 to 07:00."
+        }
+      }
+    },
+    "error": {
+      "no_targets": "Select at least one phone or speaker.",
+      "tts_required": "Select the voice used by the speakers.",
+      "quiet_range": "Enter both the start and the end of the quiet hours, with different times.",
+      "quiet_needs_phone": "Select a phone to receive the messages during quiet hours."
+    }
+  },
+  "entity": {
+    "button": {
+      "start_timer": {
+        "name": "Start timer"
+      },
+      "schedule": {
+        "name": "Schedule"
+      },
+      "cancel": {
+        "name": "Cancel selected"
+      }
+    },
+    "date": {
+      "date": {
+        "name": "Date"
+      }
+    },
+    "number": {
+      "hours": {
+        "name": "Hours"
+      },
+      "minutes": {
+        "name": "Minutes"
+      }
+    },
+    "select": {
+      "pending": {
+        "name": "Pending"
+      }
+    },
+    "sensor": {
+      "active": {
+        "name": "Active"
+      },
+      "next": {
+        "name": "Next"
+      }
+    },
+    "switch": {
+      "speakers": {
+        "name": "Announce on speakers"
+      }
+    },
+    "text": {
+      "message": {
+        "name": "Message"
+      }
+    }
+  },
+  "exceptions": {
+    "no_phone": {
+      "message": "No phone is configured to receive this message."
+    },
+    "date_in_past": {
+      "message": "This date and time have already passed."
+    },
+    "empty_duration": {
+      "message": "Enter the hours and/or minutes of the timer."
+    },
+    "empty_message": {
+      "message": "Enter the message."
+    },
+    "job_not_found": {
+      "message": "This timer or schedule no longer exists."
+    },
+    "nothing_selected": {
+      "message": "Select what to cancel first."
+    },
+    "not_configured": {
+      "message": "The Timers & Schedulers integration is not set up."
+    }
+  },
+  "services": {
+    "start_timer": {
+      "name": "Start timer",
+      "description": "Delivers the message after the given time.",
+      "fields": {
+        "hours": {
+          "name": "Hours",
+          "description": "Hours to wait."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "Minutes to wait."
+        },
+        "message": {
+          "name": "Message",
+          "description": "Message sent to the phones and spoken on the speakers."
+        },
+        "speakers": {
+          "name": "Announce on speakers",
+          "description": "Turn off to only notify the phones."
+        }
+      }
+    },
+    "schedule": {
+      "name": "Schedule",
+      "description": "Delivers the message on the given date and time.",
+      "fields": {
+        "time": {
+          "name": "Time",
+          "description": "Time of day."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Any future day. When empty, the next time the clock reaches the given time: today, or tomorrow if it has already passed."
+        },
+        "message": {
+          "name": "Message",
+          "description": "Message sent to the phones and spoken on the speakers."
+        },
+        "speakers": {
+          "name": "Announce on speakers",
+          "description": "Turn off to only notify the phones."
+        }
+      }
+    },
+    "cancel": {
+      "name": "Cancel selected",
+      "description": "Cancels a pending timer or schedule.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "Identifier returned when it was created or by the list action."
+        }
+      }
+    },
+    "list": {
+      "name": "List pending",
+      "description": "Returns the pending timers and schedules."
+    }
+  }
+}
