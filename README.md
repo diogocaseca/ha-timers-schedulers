@@ -99,3 +99,7 @@ Remover a integração apaga os timers e agendamentos.
 pip install -r requirements_test.txt
 pytest
 ```
+
+## Licença
+
+[MIT](LICENSE)
